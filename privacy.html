@@ -1,47 +1,217 @@
-# 『星たちの物語』プライバシーポリシー
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>『星たちの物語』プライバシーポリシー</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-top: #091020;
+      --bg-bottom: #121c34;
+      --card: rgba(255, 255, 255, 0.055);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #e8eef7;
+      --muted: #aebad0;
+      --accent: #7fd4d8;
+    }
 
-制定日：[2027年1月1日]
-運営者：[Tomoyuki Kumaoka]
+    * {
+      box-sizing: border-box;
+    }
 
-[Tomoyuki Kumaoka]（以下「当方」といいます）は、iOSアプリ『星たちの物語』（以下「本アプリ」といいます）における利用者の情報の取り扱いについて、以下のとおりプライバシーポリシーを定めます。
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      line-height: 1.75;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+    }
 
-## 1. 本アプリが端末内に保存する情報
-本アプリは、以下の情報を利用者の端末内（ローカルストレージ）にのみ保存し、当方が管理するサーバーへ送信・収集しません。
-- 取得した天体写真・サムネイル・解説文などの表示データ
-- 閲覧履歴（「あなたの星」の一覧、TOP画面の背景固定設定）
-- アプリ内の各種設定（BGMの選択・音量、マナーモード時再生、バックグラウンド再生、スリープタイマー設定、過去の星の日次取得回数）
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
 
-本アプリにはユーザー登録・ログイン機能はありません。
+    header {
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
 
-## 2. 外部サービスとの通信・情報取得
-本アプリでは、機能の提供および広告配信のため、以下の外部サービスを利用します。
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+      letter-spacing: 0.02em;
+    }
 
-### (1) NASA APOD（天体写真データ取得）
-本アプリは、NASAが公開しているAPOD（Astronomy Picture of the Day）のAPIにアクセスし、天体写真および関連情報（タイトル・解説・クレジット等）を取得します。通信に際し、一般的なHTTP通信と同様に接続元のIPアドレス等が相手先サーバーに送信される場合があります。
-- NASA Privacy Policy: https://www.nasa.gov/privacy/
+    .meta {
+      margin: 0 0 16px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
 
-### (2) Google AdMob（広告配信）
-本アプリは、広告配信のために Google LLC が提供する「Google AdMob（Google Mobile Ads SDK）」を利用しています。Google AdMobは、広告の配信・表示回数や効果の計測・不正防止などの目的で、IPアドレス（おおよその位置情報の推定を含む）、端末・アプリの識別子、広告の操作ログ、診断情報等を取得する場合があります。
-Googleによるデータの取り扱いについては、以下のポリシーをご確認ください。
-- Google プライバシーポリシー: https://policies.google.com/privacy?hl=ja
-- Google のサービスを使用するサイトやアプリから収集した情報の Google による使用: https://policies.google.com/technologies/partner-sites?hl=ja
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 32px 0 12px;
+      color: var(--accent);
+    }
 
-## 3. 外部リンクについて
-動画コンテンツの日など、本アプリ内のリンクから外部サイト（YouTubeやNASA公式サイト等）をブラウザ等で開く場合があります。リンク先における情報の取り扱いは、各外部サイトのプライバシーポリシーに従います。
+    h3 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: #f3f7fc;
+    }
 
-## 4. 利用目的
-外部サービスを通じて取得される情報は、以下の目的で利用されます。
-- 天体写真および解説データの表示
-- 広告の配信、測定、不正防止
-- 本アプリの品質維持・不具合対応
+    p {
+      margin: 0 0 12px;
+      overflow-wrap: anywhere;
+    }
 
-## 5. 免責事項・著作権について
-- 本アプリはNASAが公式に提供するものではなく、NASAの公開データ（APOD）を利用して制作されています。
-- 各天体写真・解説等の著作権は、それぞれの撮影者・権利者に帰属します（クレジット情報がある場合はアプリ内の「詳細」画面に表示しています）。
+    ul {
+      margin: 0 0 12px;
+      padding-left: 1.35em;
+    }
 
-## 6. プライバシーポリシーの変更
-当方は、法令の変更や本アプリの機能・利用SDKの変更等に応じて、本ポリシーを改定することがあります。改定後のポリシーは、本ページに掲載した時点で効力を生じるものとします。
+    li {
+      margin-bottom: 8px;
+      overflow-wrap: anywhere;
+    }
 
-## 7. お問い合わせ
-本アプリのプライバシーに関するお問い合わせは、以下までご連絡ください。
-- 連絡先：[sk.games.support@gmail.com]
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(127, 212, 216, 0.4);
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      opacity: 0.85;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .card ul:last-child,
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding: 28px 16px 48px;
+      }
+
+      h1 {
+        font-size: 1.4rem;
+      }
+
+      .card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>『星たちの物語』プライバシーポリシー</h1>
+      <p class="meta">制定日：2027年1月1日<br>運営者：Tomoyuki Kumaoka</p>
+      <p>Tomoyuki Kumaoka（以下「当方」といいます）は、iOSアプリ『星たちの物語』（以下「本アプリ」といいます）における利用者の情報の取り扱いについて、以下のとおりプライバシーポリシーを定めます。</p>
+    </header>
+
+    <section>
+      <h2>1. 本アプリが端末内に保存する情報</h2>
+      <p>本アプリは、以下の情報を利用者の端末内（ローカルストレージ）にのみ保存し、当方が管理するサーバーへ送信・収集しません。</p>
+      <ul>
+        <li>取得した天体写真・サムネイル・解説文などの表示データ</li>
+        <li>閲覧履歴（「あなたの星」の一覧、TOP画面の背景固定設定）</li>
+        <li>アプリ内の各種設定（BGMの選択・音量、マナーモード時再生、バックグラウンド再生、スリープタイマー設定、過去の星の日次取得回数）</li>
+      </ul>
+      <p>本アプリにはユーザー登録・ログイン機能はありません。</p>
+    </section>
+
+    <section>
+      <h2>2. 外部サービスとの通信・情報取得</h2>
+      <p>本アプリでは、機能の提供および広告配信のため、以下の外部サービスを利用します。</p>
+
+      <div class="card">
+        <h3>(1) NASA APOD（天体写真データ取得）</h3>
+        <p>本アプリは、NASAが公開しているAPOD（Astronomy Picture of the Day）のAPIにアクセスし、天体写真および関連情報（タイトル・解説・クレジット等）を取得します。通信に際し、一般的なHTTP通信と同様に接続元のIPアドレス等が相手先サーバーに送信される場合があります。</p>
+        <ul>
+          <li>NASA Privacy Policy：<a href="https://www.nasa.gov/privacy/" target="_blank" rel="noopener noreferrer">https://www.nasa.gov/privacy/</a></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>(2) Google AdMob（広告配信）</h3>
+        <p>本アプリは、広告配信のために Google LLC が提供する「Google AdMob（Google Mobile Ads SDK）」を利用しています。Google AdMobは、広告の配信・表示回数や効果の計測・不正防止などの目的で、IPアドレス（おおよその位置情報の推定を含む）、端末・アプリの識別子、広告の操作ログ、診断情報等を取得する場合があります。</p>
+        <p>Googleによるデータの取り扱いについては、以下のポリシーをご確認ください。</p>
+        <ul>
+          <li>Google プライバシーポリシー：<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy?hl=ja</a></li>
+          <li>Google のサービスを使用するサイトやアプリから収集した情報の Google による使用：<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">https://policies.google.com/technologies/partner-sites?hl=ja</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. 外部リンクについて</h2>
+      <p>動画コンテンツの日など、本アプリ内のリンクから外部サイト（YouTubeやNASA公式サイト等）をブラウザ等で開く場合があります。リンク先における情報の取り扱いは、各外部サイトのプライバシーポリシーに従います。</p>
+    </section>
+
+    <section>
+      <h2>4. 利用目的</h2>
+      <p>外部サービスを通じて取得される情報は、以下の目的で利用されます。</p>
+      <ul>
+        <li>天体写真および解説データの表示</li>
+        <li>広告の配信、測定、不正防止</li>
+        <li>本アプリの品質維持・不具合対応</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. 免責事項・著作権について</h2>
+      <ul>
+        <li>本アプリはNASAが公式に提供するものではなく、NASAの公開データ（APOD）を利用して制作されています。</li>
+        <li>各天体写真・解説等の著作権は、それぞれの撮影者・権利者に帰属します（クレジット情報がある場合はアプリ内の「詳細」画面に表示しています）。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>6. プライバシーポリシーの変更</h2>
+      <p>当方は、法令の変更や本アプリの機能・利用SDKの変更等に応じて、本ポリシーを改定することがあります。改定後のポリシーは、本ページに掲載した時点で効力を生じるものとします。</p>
+    </section>
+
+    <section>
+      <h2>7. お問い合わせ</h2>
+      <p>本アプリのプライバシーに関するお問い合わせは、以下までご連絡ください。</p>
+      <ul>
+        <li>連絡先：<a href="mailto:sk.games.support@gmail.com">sk.games.support@gmail.com</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      <p><a href="index.html">『星たちの物語』サポートページに戻る</a></p>
+    </footer>
+  </main>
+</body>
+</html>
