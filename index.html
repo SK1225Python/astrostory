@@ -1,54 +1,226 @@
-# 『星たちの物語』サポートページ
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>『星たちの物語』サポートページ</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-top: #091020;
+      --bg-bottom: #121c34;
+      --card: rgba(255, 255, 255, 0.055);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #e8eef7;
+      --muted: #aebad0;
+      --accent: #7fd4d8;
+    }
 
-『星たちの物語』をご利用いただきありがとうございます。
-本作は、NASAが公開している毎日の天体写真（APOD）と、穏やかなヒーリングBGMをゆったり眺めるための宇宙鑑賞・睡眠導入アプリです。
+    * {
+      box-sizing: border-box;
+    }
 
-## 対応環境
-- iOS：[対応バージョンを記入（例：iOS 16.0 以降）]
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      line-height: 1.75;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+    }
 
-## 主な機能
-- **今日の星**：本日の天体写真と解説を表示します。
-- **過去の星**：1995年6月16日以降の好きな日付を選んで宇宙を巡れます（新規取得は1日10回まで）。
-- **あなたの星**：これまでに出会った星を一覧で振り返り、お気に入りの1枚をTOP画面の背景に固定できます。
-- **スライドショー＆スリープタイマー**：緩やかなフェードで写真を切り替えながら鑑賞できます。30秒〜60分の範囲を1秒単位で設定でき、終了に向けて音量と画面を静かに落とします。
-- **ヒーリングBGM**：4曲のBGMを「おまかせ再生」または単曲ループで楽しめます。音量調整・マナーモード時再生・バックグラウンド再生にも対応しています。
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
 
-## よくある質問（FAQ）
+    header {
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
 
-**Q. 解説文が英語で表示されます。**
-A. NASAの公式データを使用しているため、解説文は英語で取得されます。対応しているiOS環境では、「詳細」画面内の翻訳ボタンから端末標準の翻訳機能を利用できます。
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+      letter-spacing: 0.02em;
+    }
 
-**Q. 「今日の星」が前日の日付で表示されます。**
-A. 日本時間の早朝など、NASA側で当日分の写真がまだ公開されていない時間帯は、エラーにせず自動で前日分を表示する仕組みです。
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 32px 0 12px;
+      color: var(--accent);
+    }
 
-**Q. 「過去の星」で取得回数上限と表示されました。**
-A. 外部サーバーへの負荷を抑えるため、「過去の星」の新規取得は1日10回までとしています。端末の日付が変わるとリセットされます。なお、一度保存した日付は「あなたの星」または該当の日付から、回数を消費せず何度でも見られます。
+    p {
+      margin: 0 0 12px;
+      overflow-wrap: anywhere;
+    }
 
-**Q. 動画の日が写真と違う表示になります。**
-A. 天体データが動画として公開された日は、詳細画面のリンクから外部ブラウザ等で元の動画を開いて視聴できます。
+    ul {
+      margin: 0 0 12px;
+      padding-left: 1.35em;
+    }
 
-**Q. マナーモードで音が出ない／画面ロックでBGMが止まります。**
-A. TOP画面またはスライドショー画面のBGM設定から、「マナーモードでもBGM再生する」「バックグラウンドでもBGM再生する」を切り替えられます。
-※iOSの仕様上、イヤホン未接続かつ「マナーモードでもBGM再生する」がOFFのときは、バックグラウンド再生がONでも画面ロックや他アプリ遷移で停止します。
+    li {
+      margin-bottom: 8px;
+    }
 
-**Q. スリープタイマーが終わったらアプリ自体は閉じますか？**
-A. iOSの仕様上、アプリを強制終了せず、BGMをフェードアウトして停止したあと画面の自動ロック防止を解除します。その後はiPhone本体の「自動ロック」設定に従って自然に画面が消灯します。
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(127, 212, 216, 0.4);
+      overflow-wrap: anywhere;
+    }
 
-**Q. 保存した星のデータはどこにありますか？**
-A. 端末内のみに保存され、開発者側のサーバーへ送信されません（iCloudバックアップの対象外です）。アプリを削除すると保存した星や設定も消去されますのでご注意ください。
+    a:hover {
+      opacity: 0.85;
+    }
 
-## お問い合わせ・不具合報告
-不具合のご報告やご意見は、以下の連絡先までお知らせください。
-- 連絡先：[sk.games.support@gmail.com]
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
 
-不具合のお問い合わせ時は、わかる範囲で以下を添えていただけると確認がスムーズになります。
-- ご利用のiPhoneの機種
-- iOSのバージョン
-- 起きた現象（どの画面・操作で発生したか）
-- 特定の日付で起きる場合はその日付
+    .faq-q {
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: #f3f7fc;
+    }
 
-## クレジット・関連リンク
-- 天体データ出典：NASA Astronomy Picture of the Day (APOD)
-  ※本アプリはNASAの公式アプリではありません。各写真の著作権はそれぞれの撮影者・権利者に帰属します。
-- BGM：AIを用いて制作したヒーリング音源を収録しています。
-- プライバシーポリシー：[https://github.com/SK1225Python/astrostory/blob/main/privacy.html]
+    .faq-a {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .note {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding: 28px 16px 48px;
+      }
+
+      h1 {
+        font-size: 1.4rem;
+      }
+
+      .card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>『星たちの物語』サポートページ</h1>
+      <p>『星たちの物語』をご利用いただきありがとうございます。本作は、NASAが公開している毎日の天体写真（APOD）と、穏やかなヒーリングBGMをゆったり眺めるための宇宙鑑賞・睡眠導入アプリです。</p>
+    </header>
+
+    <section>
+      <h2>対応環境</h2>
+      <ul>
+        <li>iOS：[対応バージョンを記入（例：iOS 16.0 以降）]</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>主な機能</h2>
+      <ul>
+        <li><strong>今日の星</strong>：本日の天体写真と解説を表示します。</li>
+        <li><strong>過去の星</strong>：1995年6月16日以降の好きな日付を選んで宇宙を巡れます（新規取得は1日10回まで）。</li>
+        <li><strong>あなたの星</strong>：これまでに出会った星を一覧で振り返り、お気に入りの1枚をTOP画面の背景に固定できます。</li>
+        <li><strong>スライドショー＆スリープタイマー</strong>：緩やかなフェードで写真を切り替えながら鑑賞できます。30秒〜60分の範囲を1秒単位で設定でき、終了に向けて音量と画面を静かに落とします。</li>
+        <li><strong>ヒーリングBGM</strong>：4曲のBGMを「おまかせ再生」または単曲ループで楽しめます。音量調整・マナーモード時再生・バックグラウンド再生にも対応しています。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>よくある質問（FAQ）</h2>
+
+      <div class="card">
+        <p class="faq-q">Q. 解説文が英語で表示されます。</p>
+        <p class="faq-a">A. NASAの公式データを使用しているため、解説文は英語で取得されます。対応しているiOS環境では、「詳細」画面内の翻訳ボタンから端末標準の翻訳機能を利用できます。</p>
+      </div>
+
+      <div class="card">
+        <p class="faq-q">Q. 「今日の星」が前日の日付で表示されます。</p>
+        <p class="faq-a">A. 日本時間の早朝など、NASA側で当日分の写真がまだ公開されていない時間帯は、エラーにせず自動で前日分を表示する仕組みです。</p>
+      </div>
+
+      <div class="card">
+        <p class="faq-q">Q. 「過去の星」で取得回数上限と表示されました。</p>
+        <p class="faq-a">A. 外部サーバーへの負荷を抑えるため、「過去の星」の新規取得は1日10回までとしています。端末の日付が変わるとリセットされます。なお、一度保存した日付は「あなたの星」または該当の日付から、回数を消費せず何度でも見られます。</p>
+      </div>
+
+      <div class="card">
+        <p class="faq-q">Q. 動画の日が写真と違う表示になります。</p>
+        <p class="faq-a">A. 天体データが動画として公開された日は、詳細画面のリンクから外部ブラウザ等で元の動画を開いて視聴できます。</p>
+      </div>
+
+      <div class="card">
+        <p class="faq-q">Q. マナーモードで音が出ない／画面ロックでBGMが止まります。</p>
+        <p class="faq-a">A. TOP画面またはスライドショー画面のBGM設定から、「マナーモードでもBGM再生する」「バックグラウンドでもBGM再生する」を切り替えられます。
+          <span class="note">※iOSの仕様上、イヤホン未接続かつ「マナーモードでもBGM再生する」がOFFのときは、バックグラウンド再生がONでも画面ロックや他アプリ遷移で停止します。</span>
+        </p>
+      </div>
+
+      <div class="card">
+        <p class="faq-q">Q. スリープタイマーが終わったらアプリ自体は閉じますか？</p>
+        <p class="faq-a">A. iOSの仕様上、アプリを強制終了せず、BGMをフェードアウトして停止したあと画面の自動ロック防止を解除します。その後はiPhone本体の「自動ロック」設定に従って自然に画面が消灯します。</p>
+      </div>
+
+      <div class="card">
+        <p class="faq-q">Q. 保存した星のデータはどこにありますか？</p>
+        <p class="faq-a">A. 端末内のみに保存され、開発者側のサーバーへ送信されません（iCloudバックアップの対象外です）。アプリを削除すると保存した星や設定も消去されますのでご注意ください。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>お問い合わせ・不具合報告</h2>
+      <p>不具合のご報告やご意見は、以下の連絡先までお知らせください。</p>
+      <ul>
+        <li>連絡先：<a href="mailto:sk.games.support@gmail.com">sk.games.support@gmail.com</a></li>
+      </ul>
+      <p>不具合のお問い合わせ時は、わかる範囲で以下を添えていただけると確認がスムーズになります。</p>
+      <ul>
+        <li>ご利用のiPhoneの機種</li>
+        <li>iOSのバージョン</li>
+        <li>起きた現象（どの画面・操作で発生したか）</li>
+        <li>特定の日付で起きる場合はその日付</li>
+      </ul>
+    </section>
+
+    <footer>
+      <h2>クレジット・関連リンク</h2>
+      <ul>
+        <li>天体データ出典：NASA Astronomy Picture of the Day (APOD)
+          <span class="note">※本アプリはNASAの公式アプリではありません。各写真の著作権はそれぞれの撮影者・権利者に帰属します。</span>
+        </li>
+        <li>BGM：AIを用いて制作したヒーリング音源を収録しています。</li>
+        <li><a href="privacy.html">プライバシーポリシー</a></li>
+      </ul>
+    </footer>
+  </main>
+</body>
+</html>
